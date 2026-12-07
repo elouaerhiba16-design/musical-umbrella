@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStand | Nos Boutiques</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .shop-card {
+            background: white;
+            border: 1px solid #eee8fa;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(118,81,232,0.12);
+        }
+
+        .shop-image {
+            height: 155px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+            background: linear-gradient(135deg, #eee5ff, #fce8f5);
+        }
+
+        .shop-info {
+            padding: 22px;
+        }
+
+        .shop-info h3 {
+            margin: 12px 0 8px;
+            color: #211A31;
+        }
+
+        .shop-info p {
+            color: #777;
+            font-size: 14px;
+            min-height: 42px;
+        }
+
+        .shop-city {
+            display: block;
+            color: #7651E8;
+            font-size: 13px;
+            margin: 10px 0 18px;
+        }
+
+        .shop-category {
+            display: inline-block;
+            background: #f1ebff;
+            color: #7651E8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .category-filters button {
+            border: 1px solid #e5dcf7;
+            background: white;
+            color: #211A31;
+            padding: 10px 17px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .category-filters button:hover,
+        .category-filters button.active {
+            background: #7651E8;
+            color: white;
+        }
+
+        .shop-search {
+            display: flex;
+            gap: 10px;
+            max-width: 600px;
+            margin-top: 25px;
+        }
+
+        .shop-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #e5dcf7;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .shop-link {
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 5px;
+        }
+
+        .shops-note {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        @media(max-width: 600px) {
+            .shop-search {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            My<span>Stand</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutiques.html" class="active">Boutiques</a>
+            <a href="produits.html">Produits</a>
+            <a href="vendeur.html">Devenir vendeur</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="panier.html" class="btn btn-primary">Mon panier</a>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container hero-content">
+
+            <span class="hero-tag">✦ Explore MyStand</span>
+
+            <h1>
+                Découvrez des boutiques
+                <span>tunisiennes</span>
+            </h1>
+
+            <p>
+                Découvrez des commerces locaux, des créateurs
+                et des petits entrepreneurs de toute la Tunisie.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="section-header">
+                <div>
+                    <span class="hero-tag">Commerces locaux</span>
+                    <h2>Explorez les boutiques</h2>
+                    <p>Des univers différents, des produits et des services locaux.</p>
+                </div>
+            </div>
+
+            <div class="shop-search">
+                <input
+                    type="text"
+                    id="searchBoutique"
+                    placeholder="Rechercher une boutique ou une ville..."
+                >
+
+                <button class="btn btn-primary" onclick="filtrerBoutiques()">
+                    Rechercher
+                </button>
+            </div>
+
+            <div class="category-filters">
+
+                <button class="active" onclick="choisirCategorie('Toutes', this)">✨ Toutes</button>
+
+                <button onclick="choisirCategorie('Mode', this)">👗 Mode</button>
+
+                <button onclick="choisirCategorie('Beauté', this)">💄 Beauté</button>
+
+                <button onclick="choisirCategorie('Artisanat', this)">🎨 Artisanat</button>
+
+                <button onclick="choisirCategorie('Cadeaux', this)">🎁 Cadeaux</button>
+
+                <button onclick="choisirCategorie('Food', this)">🍰 Food</button>
+
+                <button onclick="choisirCategorie('Maison', this)">🏠 Maison</button>
+
+                <button onclick="choisirCategorie('Enfants', this)">🧸 Enfants</button>
+
+            </div>
+
+            <div class="shops-grid" id="boutiquesGrid">
+
+                <!-- KAHINA ART-DECO -->
+                <article class="shop-card" data-category="Artisanat Cadeaux" data-name="Kahina Art-deco" data-city="Ariana">
+                    <div class="shop-image">🧵</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Artisanat & fait main</span>
+
+                        <h3>Kahina Art-deco</h3>
+
+                        <p>Créations brodées à la main, décoration et cadeaux originaux.</p>
+
+                        <span class="shop-city">📍 Ariana, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+                <!-- FORMA -->
+                <article class="shop-card" data-category="Beauté" data-name="FORMA" data-city="Sfax">
+                    <div class="shop-image">💆</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Beauté & bien-être</span>
+
+                        <h3>FORMA</h3>
+
+                        <p>Prestations de beauté, soins de peau et services esthétiques.</p>
+
+                        <span class="shop-city">📍 Sfax, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+                <!-- BORAQ CLEAN -->
+                <article class="shop-card" data-category="Maison" data-name="BORAQ CLEAN" data-city="Sousse">
+                    <div class="shop-image">🧼</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Entretien & hygiène</span>
+
+                        <h3>BORAQ CLEAN</h3>
+
+                        <p>Produits ménagers et solutions pour l'entretien de la maison.</p>
+
+                        <span class="shop-city">📍 Sousse, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+                <!-- KAMMOURA PRINT -->
+                <article class="shop-card" data-category="Cadeaux Artisanat" data-name="Kammoura print" data-city="Sfax">
+                    <div class="shop-image">🎁</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Impression & cadeaux</span>
+
+                        <h3>Kammoura print</h3>
+
+                        <p>Impressions personnalisées, cartes, étiquettes et cadeaux.</p>
+
+                        <span class="shop-city">📍 Sfax, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NUTRIPOUSSES -->
+                <article class="shop-card" data-category="Food" data-name="Nutripousses" data-city="Sfax">
+                    <div class="shop-image">🌱</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Produits frais & bio</span>
+
+                        <h3>Nutripousses</h3>
+
+                        <p>Produits frais et offres autour de l'alimentation naturelle.</p>
+
+                        <span class="shop-city">📍 Sfax, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CIRCENYSSA -->
+                <article class="shop-card" data-category="Mode" data-name="Circényssa" data-city="Sfax">
+                    <div class="shop-image">👗</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Mode</span>
+
+                        <h3>Circényssa</h3>
+
+                        <p>Vêtements et créations de mode proposés par une boutique locale.</p>
+
+                        <span class="shop-city">📍 Sfax, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+                <!-- LITTLE HANDS -->
+                <article class="shop-card" data-category="Enfants" data-name="Little Hands" data-city="Sfax">
+                    <div class="shop-image">🧸</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Enfants & école</span>
+
+                        <h3>Little Hands</h3>
+
+                        <p>Fournitures, accessoires et supports pédagogiques pour enfants.</p>
+
+                        <span class="shop-city">📍 Sfax, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+                <!-- DELICIA BY SAFA -->
+                <article class="shop-card" data-category="Food" data-name="DELICIA BY SAFA" data-city="Sfax">
+                    <div class="shop-image">🧁</div>
+
+                    <div class="shop-info">
+                        <span class="shop-category">Pâtisserie</span>
+
+                        <h3>DELICIA BY SAFA</h3>
+
+                        <p>Préparations et douceurs sucrées proposées sur commande.</p>
+
+                        <span class="shop-city">📍 Sfax, Tunisie</span>
+
+                        <a class="btn btn-primary shop-link"
+                           href="https://tamssmall.tn/catalogue/boutiques"
+                           target="_blank">
+                            Voir la boutique
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="aucunResultat" style="display:none; text-align:center; margin-top:30px;">
+                Aucune boutique trouvée.
+            </p>
+
+            <p class="shops-note">
+                Les boutiques présentées sont des exemples de commerces référencés
+                sur TAMSS Mall. Leur présence ici ne signifie pas qu'elles sont
+                partenaires ou inscrites sur MyStand.
+            </p>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <h2>My<span>Stand</span></h2>
+        <p>Votre business, votre stand virtuel.</p>
+        <p>© 2026 MyStand - Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+    <script src="js/boutiques.js"></script>
+</body>
+</html>

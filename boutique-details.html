@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyStand | Boutique Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .boutique-cover {
+            background: linear-gradient(135deg, #eee5ff, #f9dff0);
+            padding: 55px 25px;
+            border-radius: 25px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .boutique-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 25px;
+            background: white;
+            display: grid;
+            place-items: center;
+            font-size: 50px;
+            margin: auto auto 20px;
+            box-shadow: 0 8px 25px #7651e822;
+        }
+
+        .boutique-cover h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #211A31;
+            margin-bottom: 12px;
+        }
+
+        .boutique-cover p {
+            color: #655b73;
+        }
+
+        .boutique-description {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #eee8fa;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px #7651e81c;
+        }
+
+        .product-visual {
+            height: 190px;
+            display: grid;
+            place-items: center;
+            font-size: 65px;
+            background: linear-gradient(135deg, #f0eaff, #fce8f5);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            color: #211A31;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: block;
+            color: #7651E8;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .product-info button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #7651E8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cart-message {
+            background: #eee8ff;
+            color: #7651E8;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            My<span>Stand</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutiques.html">Boutiques</a>
+            <a href="produits.html">Produits</a>
+            <a href="vendeur.html">Devenir vendeur</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="panier.html" class="btn btn-primary">
+                Mon panier 🛒
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <div class="container">
+
+        <a href="boutiques.html" class="back-link">
+            ← Retour aux boutiques
+        </a>
+
+        <!-- BOUTIQUE HEADER -->
+
+        <section class="boutique-cover">
+
+            <div class="boutique-icon">
+                🛍️
+            </div>
+
+            <span class="hero-tag">Boutique locale</span>
+
+<h1 id="boutiqueName">Bienvenue chez MyStand</h1>
+            <div class="boutique-description">
+                <p>
+                    Découvrez notre sélection de produits
+                    et trouvez vos articles préférés.
+                </p>
+            </div>
+
+            <p style="margin-top:15px;">
+                📍 Tunisie
+            </p>
+
+        </section>
+
+        <!-- PRODUCTS -->
+
+        <section class="section">
+
+            <div class="section-header">
+                <div>
+                    <span class="hero-tag">Notre collection</span>
+                    <h2>Nos produits</h2>
+                    <p>Découvrez les articles disponibles dans cette boutique.</p>
+                </div>
+            </div>
+
+            <div class="products-grid">
+
+                <article class="product-card">
+
+                    <div class="product-visual">👜</div>
+
+                    <div class="product-info">
+                        <h3>Sac élégant</h3>
+
+                        <p>Un accessoire chic pour votre quotidien.</p>
+
+                        <span class="product-price">45.000 DT</span>
+
+                        <button class="btn btn-primary"
+                            onclick="ajouterAuPanier('Sac élégant', 45)">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+                <article class="product-card">
+
+                    <div class="product-visual">👗</div>
+
+                    <div class="product-info">
+                        <h3>Robe moderne</h3>
+
+                        <p>Une tenue élégante et confortable.</p>
+
+                        <span class="product-price">65.000 DT</span>
+
+                        <button class="btn btn-primary"
+                            onclick="ajouterAuPanier('Robe moderne', 65)">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+                <article class="product-card">
+
+                    <div class="product-visual">💍</div>
+
+                    <div class="product-info">
+                        <h3>Bijou tendance</h3>
+
+                        <p>Une touche spéciale pour votre style.</p>
+
+                        <span class="product-price">25.000 DT</span>
+
+                        <button class="btn btn-primary"
+                            onclick="ajouterAuPanier('Bijou tendance', 25)">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+                <article class="product-card">
+
+                    <div class="product-visual">🎁</div>
+
+                    <div class="product-info">
+                        <h3>Coffret cadeau</h3>
+
+                        <p>Un cadeau original pour vos proches.</p>
+
+                        <span class="product-price">55.000 DT</span>
+
+                        <button class="btn btn-primary"
+                            onclick="ajouterAuPanier('Coffret cadeau', 55)">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div id="cartMessage" class="cart-message">
+                Produit ajouté au panier avec succès !
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <h2>My<span>Stand</span></h2>
+        <p>Votre business, votre stand virtuel.</p>
+        <p>© 2026 MyStand - Tous droits réservés.</p>
+    </div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+    function ajouterAuPanier(nom, prix) {
+        let panier = JSON.parse(localStorage.getItem("panier")) || [];
+        const id = "bd-" + nom;
+        const existant = panier.find(p => p.id === id);
+
+        if (existant) {
+            existant.quantite++;
+        } else {
+            panier.push({ id, nom, prix, quantite: 1, icon: "🛍️" });
+        }
+
+        localStorage.setItem("panier", JSON.stringify(panier));
+        MS.majCompteur();
+        document.getElementById("cartMessage").style.display = "block";
+    }
+
+    const parametres = new URLSearchParams(window.location.search);
+    const nomBoutique = parametres.get("boutique");
+
+    if (nomBoutique) {
+        document.getElementById("boutiqueName").textContent =
+            "Bienvenue chez " + nomBoutique;
+    }
+</script>
+</body>
+</html>

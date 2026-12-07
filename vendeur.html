@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyStand | Espace vendeur</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.seller-hero{padding:60px 20px;text-align:center;background:linear-gradient(135deg,#211A31,#7651E8);color:#fff}
+.seller-hero h1{font-family:'Space Grotesk',sans-serif;font-size:40px;margin-bottom:10px}
+.seller-hero p{color:#E9DFFF}
+.seller-wrap{max-width:1000px;margin:auto;padding:40px 20px;display:grid;gap:28px}
+.panel{background:#fff;border:1px solid #EEE8F8;border-radius:18px;padding:28px;box-shadow:0 5px 20px rgba(33,26,49,.05)}
+.panel h2{font-family:'Space Grotesk',sans-serif;color:#211A31;margin-bottom:6px}
+.hint{color:#888;font-size:14px;margin-bottom:20px}
+.step{display:inline-block;background:#F2ECFF;color:#7651E8;font-weight:700;font-size:12px;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600;color:#4b3d66}
+.field input,.field select,.field textarea{padding:13px 16px;border:1px solid #E2D8F5;border-radius:12px;font-size:15px;font-family:inherit;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7651E8}
+.field.full{grid-column:1/-1}
+.btn{margin-top:20px;border:none;background:#7651E8;color:#fff;padding:13px 26px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:.3s}
+.btn:hover{background:#211A31}
+.msg{margin-top:14px;font-size:14px;font-weight:600}
+.msg.ok{color:#1f8a4c}
+.msg.err{color:#c0392b}
+.locked{opacity:.5;pointer-events:none}
+.preview{width:110px;height:110px;border-radius:14px;display:none;object-fit:cover;margin-top:8px}
+.my-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.mp-card{border:1px solid #EEE8F8;border-radius:14px;overflow:hidden}
+.mp-img{height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F2ECFF,#FCEFFC);font-size:46px}
+.mp-img img{width:100%;height:100%;object-fit:cover}
+.mp-body{padding:14px}
+.mp-body h4{color:#211A31;margin-bottom:4px}
+.mp-body .cat{color:#7651E8;font-size:11px;font-weight:700;text-transform:uppercase}
+.mp-body .price{color:#7651E8;font-weight:700;margin:6px 0 10px}
+.mp-del{border:1px solid #f0c4c4;background:#fff;color:#c0392b;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
+.mp-del:hover{background:#fdeeee}
+.empty{color:#888;text-align:center;padding:20px}
+.link-row{margin-top:16px;font-size:14px}
+.link-row a{color:#7651E8;font-weight:700}
+.logo img{height:40px;width:auto;display:block}
+@media(max-width:600px){.seller-hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container navbar">
+    <a href="index.html" class="logo"><img src="./images/logo.webp" alt="MyStand Logo"></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="boutiques.html">Boutiques</a>
+      <a href="produits.html">Produits</a>
+      <a href="vendeur.html">Devenir vendeur</a>
+      <a href="panier.html">Mon panier</a>
+    </nav>
+  </div>
+</header>
+
+<section class="seller-hero">
+  <h1>Espace vendeur</h1>
+  <p>Créez votre stand et ajoutez vos produits en quelques minutes.</p>
+</section>
+
+<main class="seller-wrap">
+
+  <section class="panel">
+    <span class="step">ÉTAPE 1</span>
+    <h2>Mon stand</h2>
+    <p class="hint">Les informations de votre boutique, affichées avec vos produits.</p>
+    <div class="form-grid">
+      <div class="field"><label for="standName">Nom du stand *</label>
+        <input type="text" id="standName" maxlength="40" placeholder="Ex : Atelier Yasmine"></div>
+      <div class="field"><label for="standCategory">Catégorie principale *</label>
+        <select id="standCategory"></select></div>
+      <div class="field"><label for="standCity">Ville</label>
+        <input type="text" id="standCity" maxlength="30" placeholder="Ex : Sfax"></div>
+      <div class="field"><label for="standContact">Contact (téléphone ou Instagram)</label>
+        <input type="text" id="standContact" maxlength="40" placeholder="Ex : @atelier.yasmine"></div>
+      <div class="field full"><label for="standDesc">Description</label>
+        <textarea id="standDesc" rows="3" maxlength="200" placeholder="Présentez votre stand..."></textarea></div>
+    </div>
+    <button class="btn" id="saveStand">Enregistrer mon stand</button>
+    <p class="msg" id="standMsg"></p>
+  </section>
+
+  <section class="panel locked" id="productPanel">
+    <span class="step">ÉTAPE 2</span>
+    <h2>Ajouter un produit</h2>
+    <p class="hint">Le produit apparaît directement dans la page Produits, sous le nom de votre stand.</p>
+    <div class="form-grid">
+      <div class="field"><label for="pName">Nom du produit *</label>
+        <input type="text" id="pName" maxlength="60" placeholder="Ex : Panier en palmier"></div>
+      <div class="field"><label for="pCategory">Catégorie *</label>
+        <select id="pCategory"></select></div>
+      <div class="field"><label for="pPrice">Prix (DT) *</label>
+        <input type="number" id="pPrice" min="0.5" step="0.5" placeholder="Ex : 35"></div>
+      <div class="field"><label for="pImage">Photo du produit</label>
+        <input type="file" id="pImage" accept="image/*">
+        <img id="preview" class="preview" alt="Aperçu"></div>
+    </div>
+    <button class="btn" id="addProduct">Ajouter le produit</button>
+    <p class="msg" id="productMsg"></p>
+    <p class="link-row"><a href="produits.html">Voir la page Produits →</a></p>
+  </section>
+
+  <section class="panel">
+    <h2>Mes produits</h2>
+    <p class="hint">Les produits que vous avez ajoutés depuis cet appareil.</p>
+    <div class="my-products" id="myProducts"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container"><p>© 2026 MyStand - Your Business, Your Virtual Stand.</p></div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+const K_STAND="mystand_stand", K_PROD="mystand_products";
+const CATEGORIES=["Mode","Beauté","Artisanat","Food","Cadeaux","Décoration","Technologie","Chaussures"];
+const ICONS={"Mode":"👗","Beauté":"💄","Artisanat":"🏺","Food":"🍰","Cadeaux":"🎁","Décoration":"🏠","Technologie":"📱","Chaussures":"👟"};
+
+function load(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?f:v;}catch(e){return f;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function $(id){return document.getElementById(id);}
+function say(el,t,ok){el.textContent=t;el.className="msg "+(ok?"ok":"err");}
+
+["standCategory","pCategory"].forEach(id=>{
+  CATEGORIES.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$(id).appendChild(o);});
+});
+
+let stand=load(K_STAND,null);
+
+function fillStandForm(){
+  if(!stand)return;
+  $("standName").value=stand.name||"";
+  $("standCategory").value=stand.category||CATEGORIES[0];
+  $("standCity").value=stand.city||"";
+  $("standContact").value=stand.contact||"";
+  $("standDesc").value=stand.description||"";
+  $("pCategory").value=stand.category||CATEGORIES[0];
+  $("productPanel").classList.remove("locked");
+}
+
+$("saveStand").addEventListener("click",()=>{
+  const name=$("standName").value.trim();
+  if(!name){say($("standMsg"),"Le nom du stand est obligatoire.",false);return;}
+  stand={name,category:$("standCategory").value,city:$("standCity").value.trim(),contact:$("standContact").value.trim(),description:$("standDesc").value.trim()};
+  if(!save(K_STAND,stand)){say($("standMsg"),"Impossible d'enregistrer (stockage plein).",false);return;}
+  const products=load(K_PROD,[]);
+  products.forEach(p=>{p.shop=stand.name;});
+  save(K_PROD,products);
+  $("pCategory").value=stand.category;
+  $("productPanel").classList.remove("locked");
+  say($("standMsg"),"Votre stand est enregistré ✅ Vous pouvez ajouter vos produits.",true);
+  renderMyProducts();
+});
+
+function resizeImage(file,max){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onerror=reject;
+    r.onload=e=>{
+      const img=new Image();
+      img.onerror=reject;
+      img.onload=()=>{
+        const s=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement("canvas");
+        c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        resolve(c.toDataURL("image/jpeg",0.8));
+      };
+      img.src=e.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+$("pImage").addEventListener("change",async()=>{
+  const f=$("pImage").files[0],prev=$("preview");
+  if(!f){prev.style.display="none";return;}
+  try{prev.src=await resizeImage(f,300);prev.style.display="block";}catch(e){prev.style.display="none";}
+});
+
+$("addProduct").addEventListener("click",async()=>{
+  const msg=$("productMsg");
+  if(!stand){say(msg,"Enregistrez d'abord votre stand (étape 1).",false);return;}
+  const name=$("pName").value.trim();
+  const price=parseFloat($("pPrice").value);
+  if(!name){say(msg,"Le nom du produit est obligatoire.",false);return;}
+  if(!(price>0)){say(msg,"Entrez un prix valide.",false);return;}
+  let image="";
+  const f=$("pImage").files[0];
+  if(f){try{image=await resizeImage(f,600);}catch(e){say(msg,"Image illisible, essayez une autre photo.",false);return;}}
+  const category=$("pCategory").value;
+  const products=load(K_PROD,[]);
+  products.push({id:"u"+Date.now(),name,category,price,shop:stand.name,city:stand.city||"",image,icon:ICONS[category]||"🛍️"});
+  if(!save(K_PROD,products)){say(msg,"Stockage plein : utilisez des photos plus légères ou supprimez des produits.",false);return;}
+  $("pName").value="";$("pPrice").value="";$("pImage").value="";$("preview").style.display="none";
+  say(msg,"Produit ajouté ✅ Il est maintenant visible dans la page Produits.",true);
+  renderMyProducts();
+});
+
+function renderMyProducts(){
+  const box=$("myProducts");
+  box.innerHTML="";
+  const products=load(K_PROD,[]);
+  if(products.length===0){
+    const p=document.createElement("p");p.className="empty";p.textContent="Aucun produit pour le moment.";
+    box.appendChild(p);return;
+  }
+  products.forEach(p=>{
+    const card=document.createElement("div");card.className="mp-card";
+    const img=document.createElement("div");img.className="mp-img";
+    if(p.image){const i=document.createElement("img");i.src=p.image;i.alt=p.name;img.appendChild(i);}
+    else{img.textContent=p.icon||"🛍️";}
+    const body=document.createElement("div");body.className="mp-body";
+    const cat=document.createElement("span");cat.className="cat";cat.textContent=p.category;
+    const h=document.createElement("h4");h.textContent=p.name;
+    const pr=document.createElement("p");pr.className="price";pr.textContent=p.price+" DT";
+    const del=document.createElement("button");del.className="mp-del";del.textContent="Supprimer";
+    del.addEventListener("click",()=>{
+      if(!confirm("Supprimer ce produit ?"))return;
+      save(K_PROD,load(K_PROD,[]).filter(x=>x.id!==p.id));
+      renderMyProducts();
+    });
+    body.append(cat,h,pr,del);
+    card.append(img,body);
+    box.appendChild(card);
+  });
+}
+
+fillStandForm();
+renderMyProducts();
+</script>
+</body>
+</html>

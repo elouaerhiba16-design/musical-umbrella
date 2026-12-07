@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStand | Paiement</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .payment-hero {
+            background: linear-gradient(135deg, #211A31, #7651E8);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;}
+        .payment-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 38px;
+            margin-bottom: 10px;}
+        .payment-section {
+            max-width: 1000px;
+            margin: auto;
+            padding: 45px 20px;}
+        .payment-layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 25px;
+            align-items: start;}
+        .payment-card,
+        .summary-card {
+            background: white;
+            border: 1px solid #EEE8F8;
+            border-radius: 18px;
+            padding: 28px;}
+        .payment-card h2,
+        .summary-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #211A31;
+            margin-bottom: 22px;}
+        .payment-choice {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            border: 2px solid #7651E8;
+            border-radius: 14px;
+            background: #F8F5FF;
+            margin-bottom: 20px;}
+        .payment-choice .icon {
+            font-size: 30px;}
+        .payment-choice h3 {
+            color: #211A31;
+            margin-bottom: 6px;}
+        .payment-choice p {
+            color: #776B89;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .payment-info {
+            background: #F8F5FF;
+            padding: 18px;
+            border-radius: 12px;
+            color: #65527F;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .order-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #EEE8F8;
+            color: #65527F;
+            font-size: 14px;
+        }
+
+        .order-line strong {
+            color: #211A31;
+            white-space: nowrap;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            margin-top: 15px;
+            border-top: 1px solid #DED2F5;
+            color: #7651E8;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 12px;
+            background: #7651E8;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pay-btn:hover {
+            background: #211A31;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7651E8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .empty-message {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            background: #F8F5FF;
+            border-radius: 15px;
+        }
+
+        @media(max-width: 750px) {
+            .payment-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">My<span>Stand</span></a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutiques.html">Boutiques</a>
+            <a href="produits.html">Produits</a>
+            <a href="vendeur.html">Devenir vendeur</a>
+            <a href="panier.html">Mon panier</a>
+        </nav>
+    </div>
+</header>
+
+<section class="payment-hero">
+    <h1>Paiement sécurisé 💜</h1>
+    <p>Vérifiez votre commande avant de la confirmer.</p>
+</section>
+
+<main class="payment-section">
+
+    <div class="empty-message" id="emptyMessage">
+        <h2>Aucune commande trouvée</h2>
+        <p>Retournez au panier pour commencer vos achats.</p>
+        <a href="produits.html" class="back-link">Découvrir les produits</a>
+    </div>
+
+    <div class="payment-layout" id="paymentLayout">
+
+        <section class="payment-card">
+            <h2>Mode de paiement</h2>
+
+            <div class="payment-choice">
+                <div class="icon">💵</div>
+                <div>
+                    <h3>Paiement à la livraison</h3>
+                    <p>
+                        Vous payez en espèces au livreur lorsque vous recevez
+                        votre commande.
+                    </p>
+                </div>
+            </div>
+
+            <div class="payment-info">
+                <strong>Comment ça marche ?</strong><br>
+                1. Confirmez votre commande.<br>
+                2. Votre commande est enregistrée dans ce prototype.<br>
+                3. Dans une vraie marketplace, la boutique vous contactera
+                pour organiser la livraison.
+            </div>
+
+            <button class="pay-btn" onclick="confirmerPaiement()">
+                Confirmer ma commande
+            </button>
+
+            <a href="validation-commande.html" class="back-link">
+                ← Retour aux informations de livraison
+            </a>
+        </section>
+
+        <aside class="summary-card">
+            <h2>Résumé de commande</h2>
+
+            <div id="orderProducts"></div>
+
+            <div class="order-line">
+                <span>Livraison</span>
+                <strong>À confirmer</strong>
+            </div>
+
+            <div class="total-line">
+                <span>Total</span>
+                <span id="total">0.000 DT</span>
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 MyStand - Your Business, Your Virtual Stand.</p>
+    </div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/commande.js"></script>
+</body>
+</html>

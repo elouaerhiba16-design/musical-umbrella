@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyStand | Nos Produits</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.products-hero{padding:65px 20px;text-align:center;background:linear-gradient(135deg,#211A31,#7651E8);color:#fff}
+.products-hero h1{font-family:'Space Grotesk',sans-serif;font-size:42px;margin-bottom:12px}
+.products-hero p{color:#E9DFFF}
+.products-section{max-width:1200px;margin:auto;padding:45px 20px}
+.products-tools{display:flex;flex-wrap:wrap;gap:15px;justify-content:space-between;margin-bottom:30px}
+.products-tools input,.products-tools select{padding:14px 18px;border:1px solid #E2D8F5;border-radius:12px;font-size:15px;background:#fff;outline:none}
+.products-tools input{flex:1;min-width:220px}
+.products-tools select{flex:1;min-width:190px}
+.products-tools input:focus,.products-tools select:focus{border-color:#7651E8}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.product-card{background:#fff;border:1px solid #EEE8F8;border-radius:18px;overflow:hidden;transition:.3s;box-shadow:0 5px 20px rgba(33,26,49,.05)}
+.product-card:hover{transform:translateY(-7px);box-shadow:0 12px 28px rgba(118,81,232,.15)}
+.product-image{height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F2ECFF,#FCEFFC);font-size:65px}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:20px}
+.product-category{color:#7651E8;font-size:12px;font-weight:700;text-transform:uppercase}
+.seller-tag{display:inline-block;background:#F2ECFF;color:#7651E8;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-left:6px}
+.product-info h3{font-family:'Space Grotesk',sans-serif;margin:9px 0;color:#211A31}
+.product-shop{color:#888;font-size:13px;margin-bottom:15px}
+.product-price{color:#7651E8;font-size:18px;font-weight:700;margin-bottom:12px}
+.add-cart{width:100%;border:none;background:#7651E8;color:#fff;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:600;transition:.3s}
+.add-cart:hover{background:#211A31}
+.no-products{text-align:center;padding:40px;color:#777;grid-column:1/-1}
+.products-note{margin-top:30px;padding:15px;background:#F6F1FF;border-radius:12px;color:#65527F;font-size:13px}
+.logo img{height:40px;width:auto;display:block}
+@media(max-width:600px){.products-hero h1{font-size:30px}.products-tools{flex-direction:column}.products-tools input,.products-tools select{width:100%}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container navbar">
+    <a href="index.html" class="logo"><img src="./images/logo.webp" alt="MyStand Logo"></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="boutiques.html">Boutiques</a>
+      <a href="produits.html">Produits</a>
+      <a href="vendeur.html">Devenir vendeur</a>
+      <a href="panier.html">Mon panier</a>
+    </nav>
+  </div>
+</header>
+
+<section class="products-hero">
+  <h1>Explorez nos produits</h1>
+  <p>Découvrez les créations et articles des boutiques tunisiennes.</p>
+</section>
+
+<main class="products-section">
+  <div class="products-tools">
+    <input type="text" id="searchProduct" placeholder="Rechercher un produit...">
+    <select id="categoryFilter">
+      <option value="Toutes">Toutes les catégories</option>
+      <option value="Mode">Mode</option>
+      <option value="Beauté">Beauté</option>
+      <option value="Artisanat">Artisanat</option>
+      <option value="Food">Food</option>
+      <option value="Cadeaux">Cadeaux</option>
+      <option value="Décoration">Décoration</option>
+      <option value="Technologie">Technologie</option>
+      <option value="Chaussures">Chaussures</option>
+    </select>
+    <select id="sortProducts">
+      <option value="default">Trier par prix</option>
+      <option value="croissant">Prix croissant</option>
+      <option value="decroissant">Prix décroissant</option>
+    </select>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+
+  <div class="products-note">
+    <strong>Note :</strong> les produits marqués « Vendeur » sont ajoutés depuis l'Espace vendeur.
+    Les autres sont des exemples de démonstration, pas des offres réelles.
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container"><p>© 2026 MyStand - Your Business, Your Virtual Stand.</p></div>
+</footer>
+
+<script>
+// Produits de démonstration : id, nom, catégorie, boutique, prix, emoji
+const DEMO = [
+  [1,"Sac en cuir artisanal","Mode","Cuir de Tunis",85,"👜"],
+  [2,"Foulard en soie","Mode","Soie & Co",45,"🧣"],
+  [3,"Bracelet fait main","Mode","Bijoux Nour",30,"📿"],
+  [4,"Crème au karité","Beauté","Beauty Corner",28,"🧴"],
+  [5,"Savon naturel à l'olive","Beauté","Savonnerie Sfax",12,"🧼"],
+  [6,"Huile de figue de barbarie","Beauté","Bio Terroir",65,"✨"],
+  [7,"Poterie de Nabeul","Artisanat","Atelier Nabeul",55,"🏺"],
+  [8,"Panier en palmier","Artisanat","Tressage Djerba",38,"🧺"],
+  [9,"Tapis berbère","Artisanat","Tapis Kairouan",220,"🪔"],
+  [10,"Harissa maison","Food","Saveurs du Sud",9,"🌶️"],
+  [11,"Dattes Deglet Nour","Food","Oasis Tozeur",18,"🌴"],
+  [12,"Makroudh aux dattes","Food","Douceurs Kairouan",22,"🍯"],
+  [13,"Coffret cadeau","Cadeaux","Gift Box TN",75,"🎁"],
+  [14,"Bougie parfumée","Cadeaux","Lumière Douce",25,"🕯️"],
+  [15,"Carnet personnalisé","Cadeaux","Papeterie Rose",15,"📓"],
+  [16,"Vase décoratif","Décoration","Maison Déco TN",48,"🪴"],
+  [17,"Miroir en rotin","Décoration","Atelier Rotin",95,"🪞"],
+  [18,"Coussin brodé","Décoration","Broderie Mahdia",32,"🛋️"],
+  [19,"Écouteurs sans fil","Technologie","Tech Store TN",120,"🎧"],
+  [20,"Support téléphone","Technologie","Gadget Corner",18,"📱"],
+  [21,"Chargeur rapide","Technologie","Tech Store TN",35,"🔌"],
+  [22,"Sandales en cuir","Chaussures","Cuir de Tunis",78,"👡"],
+  [23,"Baskets légères","Chaussures","Step Sfax",110,"👟"],
+  [24,"Portefeuille en cuir","Chaussures","Maroquinerie Tunis",42,"👛"]
+].map(a => ({ id: a[0], name: a[1], category: a[2], shop: a[3], price: a[4], icon: a[5], seller: false }));
+
+// Produits ajoutés par les vendeurs (Espace vendeur)
+let SELLER = [];
+try { SELLER = JSON.parse(localStorage.getItem("mystand_products")) || []; } catch (e) {}
+SELLER = SELLER.map(p => Object.assign({}, p, { seller: true })).reverse();
+
+const ALL = SELLER.concat(DEMO);
+
+const grid = document.getElementById("productsGrid");
+const q = document.getElementById("searchProduct");
+const cat = document.getElementById("categoryFilter");
+const sort = document.getElementById("sortProducts");
+
+function makeCard(p) {
+  const card = document.createElement("div");
+  card.className = "product-card";
+
+  const img = document.createElement("div");
+  img.className = "product-image";
+  if (p.image) {
+    const i = document.createElement("img");
+    i.src = p.image; i.alt = p.name;
+    img.appendChild(i);
+  } else {
+    img.textContent = p.icon || "🛍️";
+  }
+
+  const info = document.createElement("div");
+  info.className = "product-info";
+
+  const c = document.createElement("span");
+  c.className = "product-category"; c.textContent = p.category;
+  info.appendChild(c);
+  if (p.seller) {
+    const t = document.createElement("span");
+    t.className = "seller-tag"; t.textContent = "Vendeur";
+    info.appendChild(t);
+  }
+
+  const h3 = document.createElement("h3"); h3.textContent = p.name;
+  const shop = document.createElement("p");
+  shop.className = "product-shop";
+  shop.textContent = p.shop + (p.city ? " · " + p.city : "");
+  const price = document.createElement("p");
+  price.className = "product-price"; price.textContent = p.price + " DT";
+  const btn = document.createElement("button");
+  btn.className = "add-cart"; btn.textContent = "Ajouter au panier";
+  btn.addEventListener("click", () => addToCart(p.id, p.name, p.price, p.shop));
+
+  info.append(h3, shop, price, btn);
+  card.append(img, info);
+  return card;
+}
+
+function render() {
+  const s = q.value.trim().toLowerCase();
+  const c = cat.value;
+
+  let list = ALL.filter(p =>
+    (p.name + " " + p.shop).toLowerCase().includes(s) &&
+    (c === "Toutes" || p.category === c)
+  );
+
+  if (sort.value === "croissant")   list = list.slice().sort((a, b) => a.price - b.price);
+  if (sort.value === "decroissant") list = list.slice().sort((a, b) => b.price - a.price);
+
+  grid.innerHTML = "";
+  if (list.length === 0) {
+    const n = document.createElement("p");
+    n.className = "no-products"; n.textContent = "Aucun produit trouvé.";
+    grid.appendChild(n);
+    return;
+  }
+  list.forEach(p => grid.appendChild(makeCard(p)));
+}
+
+function addToCart(id, name, price, shop) {
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem("cart")) || []; } catch (e) {}
+  const x = cart.find(i => i.id === id);
+  if (x) x.quantity = (x.quantity || 1) + 1;
+  else cart.push({ id, name, price, shop, quantity: 1 });
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " a été ajouté au panier ✅");
+  window.location.href = "panier.html";
+}
+
+// Catégorie choisie depuis l'accueil : produits.html?cat=Mode
+const wanted = new URLSearchParams(window.location.search).get("cat");
+if (wanted && [...cat.options].some(o => o.value === wanted)) cat.value = wanted;
+
+q.addEventListener("input", render);
+cat.addEventListener("change", render);
+sort.addEventListener("change", render);
+render();
+</script>
+  <script src="js/main.js"></script>
+    <script src="js/produits.js"></script>
+</body>
+</html>

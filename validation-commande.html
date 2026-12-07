@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStand | Validation de commande</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .checkout-hero {
+            background: linear-gradient(135deg, #211A31, #7651E8);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;}
+        .checkout-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 38px;
+            margin-bottom: 10px;}
+        .checkout-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 45px 20px;}
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+            align-items: start;}
+        .checkout-form,
+        .order-summary {
+            background: white;
+            border: 1px solid #EEE8F8;
+            border-radius: 18px;
+            padding: 28px;}
+        .checkout-form h2,
+        .order-summary h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #211A31;
+            margin-bottom: 25px;}
+        .form-group { margin-bottom: 18px;}
+        .form-group label {
+            display: block;
+            color: #211A31;
+            font-weight: 600;
+            margin-bottom: 8px;}
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DED2F5;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: #FCFAFF;}
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #7651E8;
+            box-shadow: 0 0 0 3px #7651E820;}
+        .form-group textarea {
+            min-height: 95px;
+            resize: vertical;}
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;}
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #F8F5FF;
+            border: 1px solid #E8DFFF;
+            border-radius: 12px;
+            margin-bottom: 20px;}
+        .payment-option input {
+            accent-color: #7651E8;
+            width: 18px;
+            height: 18px;}
+        .payment-option strong {
+            color: #211A31;
+            display: block;}
+        .payment-option small {
+            color: #776B89;}
+        .order-product {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #EEE8F8;
+            color: #65527F;
+            font-size: 14px;}
+        .order-product strong {
+            color: #211A31;
+            white-space: nowrap;}
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 17px 0;
+            color: #65527F;}
+        .summary-total {
+            border-top: 1px solid #DED2F5;
+            padding-top: 18px;
+            color: #7651E8;
+            font-size: 20px;
+            font-weight: 700;}
+        .confirm-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            background: #7651E8;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;}
+        .confirm-btn:hover {
+            background: #211A31; }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7651E8;
+            text-decoration: none;
+            font-weight: 600;}
+        .empty-message {
+            text-align: center;
+            padding: 50px 20px;
+            background: #F8F5FF;
+            border-radius: 15px;
+        }
+        @media(max-width: 800px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;}
+        }
+        @media(max-width: 550px) {
+            .form-row { grid-template-columns: 1fr; gap: 0;}
+            .checkout-form,
+            .order-summary {padding: 20px;}
+    .checkout-hero h1 { font-size: 29px;}
+      }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">My<span>Stand</span></a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutiques.html">Boutiques</a>
+            <a href="produits.html">Produits</a>
+            <a href="vendeur.html">Devenir vendeur</a>
+            <a href="panier.html">Mon panier</a>
+        </nav>
+    </div>
+</header>
+
+<section class="checkout-hero">
+    <h1>Finaliser ma commande</h1>
+    <p>Encore quelques informations pour recevoir vos articles.</p>
+</section>
+
+<main class="checkout-section">
+
+    <div id="emptyMessage" class="empty-message" style="display:none;">
+        <h2>Votre panier est vide 🛒</h2>
+        <p>Ajoutez des produits avant de passer votre commande.</p>
+        <a href="produits.html" class="back-link">Découvrir les produits</a>
+    </div>
+
+    <div class="checkout-layout" id="checkoutLayout">
+
+        <form class="checkout-form" id="checkoutForm">
+
+            <h2>Informations de livraison</h2>
+
+            <div class="form-group">
+                <label for="nom">Nom et prénom *</label>
+                <input type="text" id="nom" required placeholder="Votre nom complet">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="telephone">Téléphone *</label>
+                    <input type="tel" id="telephone" required
+                           pattern="[0-9]{8}" maxlength="8"
+                           placeholder="Ex : 20123456">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input type="email" id="email" placeholder="exemple@email.com">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gouvernorat">Gouvernorat *</label>
+                    <select id="gouvernorat" required>
+                        <option value="">Choisir un gouvernorat</option>
+                        <option>Tunis</option>
+                        <option>Ariana</option>
+                        <option>Ben Arous</option>
+                        <option>Manouba</option>
+                        <option>Nabeul</option>
+                        <option>Zaghouan</option>
+                        <option>Bizerte</option>
+                        <option>Béja</option>
+                        <option>Jendouba</option>
+                        <option>Le Kef</option>
+                        <option>Siliana</option>
+                        <option>Sousse</option>
+                        <option>Monastir</option>
+                        <option>Mahdia</option>
+                        <option>Sfax</option>
+                        <option>Kairouan</option>
+                        <option>Kasserine</option>
+                        <option>Sidi Bouzid</option>
+                        <option>Gabès</option>
+                        <option>Médenine</option>
+                        <option>Tataouine</option>
+                        <option>Gafsa</option>
+                        <option>Tozeur</option>
+                        <option>Kébili</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ville">Ville / Délégation *</label>
+                    <input type="text" id="ville" required placeholder="Votre ville">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="adresse">Adresse complète *</label>
+                <textarea id="adresse" required
+                    placeholder="Rue, numéro, quartier, résidence..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Informations complémentaires</label>
+                <textarea id="notes"
+                    placeholder="Instructions pour la livraison (facultatif)"></textarea>
+            </div>
+
+            <h2>Mode de paiement</h2>
+
+            <label class="payment-option">
+                <input type="radio" name="paiement" value="Paiement à la livraison" checked>
+                <span>
+                    <strong>💵 Paiement à la livraison</strong>
+                    <small>Payez en espèces lorsque vous recevez votre commande.</small>
+                </span>
+            </label>
+
+            <button type="submit" class="confirm-btn">
+                Confirmer ma commande
+            </button>
+              <a href="panier.html" class="back-link">← Retour au panier</a>
+
+        </form>
+        <aside class="order-summary">
+            <h2>Résumé de commande</h2>
+
+            <div id="orderProducts"></div>
+
+            <div class="summary-line">
+                <span>Nombre d'articles</span>
+                <strong id="quantityTotal">0</strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Sous-total</span>
+                <strong id="subtotal">0.000 DT</strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Livraison</span>
+                <span>À confirmer</span>
+            </div>
+
+            <div class="summary-line summary-total">
+                <span>Total</span>
+                <span id="total">0.000 DT</span>
+             </div>
+  </aside>
+ </div>
+</main>
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 MyStand - Your Business, Your Virtual Stand.</p>
+    </div>
+</footer>
+<script src="js/main.js"></script>
+    <script src="js/commande.js"></script>
+</body>
+</html>

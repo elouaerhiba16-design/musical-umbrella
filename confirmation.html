@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStand | Confirmation de commande</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .confirmation-hero {
+            background: linear-gradient(135deg, #211A31, #7651E8);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;}
+        .confirmation-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 38px;
+            margin: 15px 0 10px;}
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: #7651E8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin: auto;}
+        .confirmation-section {
+            max-width: 850px;
+            margin: auto;
+            padding: 45px 20px;}
+        .confirmation-card {
+            background: white;
+            border: 1px solid #EEE8F8;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 22px;}
+        .confirmation-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #211A31;
+            margin-bottom: 20px;}
+        .order-number {
+            background: #F8F5FF;
+            border: 1px dashed #B9A0FF;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 25px;}
+        .order-number p {
+            color: #776B89;
+            font-size: 14px;
+            margin-bottom: 8px;}
+        .order-number strong {
+            color: #7651E8;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;}
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #EEE8F8;
+            color: #65527F;}
+        .info-row strong {
+            color: #211A31;
+            text-align: right;}
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #EEE8F8;
+            color: #65527F;}
+        .product-row strong {
+            color: #211A31;
+            white-space: nowrap;}
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            margin-top: 15px;
+            border-top: 1px solid #DED2F5;
+            color: #7651E8;
+            font-size: 21px;
+            font-weight: 700;}
+        .payment-message {
+            background: #F8F5FF;
+            padding: 18px;
+            border-radius: 12px;
+            color: #65527F;
+            line-height: 1.7;
+            font-size: 14px;}
+        .confirmation-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;}
+        .home-btn,
+        .products-btn {
+            padding: 14px 22px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;}
+        .home-btn {
+            background: #7651E8;
+            color: white;}
+        .products-btn {
+            background: #F0EAFE;
+            color: #7651E8;}
+        .no-order {
+            display: none;
+            text-align: center;
+            background: #F8F5FF;
+            border-radius: 18px;
+            padding: 45px 20px;}
+        @media(max-width: 550px) {
+            .confirmation-hero h1 {
+                font-size: 29px;}
+            .confirmation-card {
+                padding: 20px;}
+            .info-row {
+                flex-direction: column;
+                gap: 5px;}
+            .info-row strong {
+                text-align: left; } }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">My<span>Stand</span></a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutiques.html">Boutiques</a>
+            <a href="produits.html">Produits</a>
+            <a href="vendeur.html">Devenir vendeur</a>
+            <a href="panier.html">Mon panier</a>
+        </nav>
+    </div>
+</header>
+
+<section class="confirmation-hero">
+    <div class="success-icon">✓</div>
+    <h1>Commande confirmée !</h1>
+    <p>Merci pour votre confiance. Votre commande a bien été enregistrée.</p>
+</section>
+
+<main class="confirmation-section">
+
+    <div id="noOrder" class="no-order">
+        <h2>Aucune commande trouvée</h2>
+        <p>Vous n'avez pas encore effectué de commande.</p>
+        <a href="produits.html" class="home-btn">Découvrir les produits</a>
+    </div>
+
+    <div id="orderContent" style="display:none;">
+
+        <div class="confirmation-card">
+
+            <div class="order-number">
+                <p>Votre numéro de commande</p>
+                <strong id="orderNumber">MS-000000</strong>
+            </div>
+
+            <h2>Informations du client</h2>
+
+            <div class="info-row">
+                <span>Nom complet</span>
+                <strong id="clientName"></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Téléphone</span>
+                <strong id="clientPhone"></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Adresse de livraison</span>
+                <strong id="clientAddress"></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Date de commande</span>
+                <strong id="orderDate"></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Statut</span>
+                <strong id="orderStatus">Confirmée</strong>
+            </div>
+
+        </div>
+
+        <div class="confirmation-card">
+
+            <h2>Détails de la commande</h2>
+
+            <div id="orderProducts"></div>
+
+            <div class="total-row">
+                <span>Total</span>
+                <span id="orderTotal">0.000 DT</span>
+            </div>
+        </div>
+        <div class="confirmation-card">
+            <h2>Mode de paiement</h2>
+            <div class="payment-message">
+                💵 <strong>Paiement à la livraison</strong><br>
+                Vous réglerez le montant en espèces lors de la réception de votre commande.
+            </div>
+        </div>
+        <div class="confirmation-actions">
+            <a href="index.html" class="home-btn">Retour à l'accueil</a>
+            <a href="produits.html" class="products-btn">Continuer mes achats</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 MyStand - Your Business, Your Virtual Stand.</p>
+    </div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/commande.js"></script>
+</body>
+</html>

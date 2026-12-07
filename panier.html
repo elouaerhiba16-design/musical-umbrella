@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStand | Mon Panier</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .cart-hero {
+            background: linear-gradient(135deg, #211A31, #7651E8);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .cart-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .cart-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 45px 20px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 85px 1fr auto;
+            gap: 18px;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #EEE8F8;
+            border-radius: 16px;
+            background: white;
+        }
+
+        .cart-item-image {
+            width: 85px;
+            height: 85px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #F2ECFF, #FCEFFC);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info h3 {
+            color: #211A31;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 7px;
+        }
+
+        .cart-item-info p {
+            color: #7651E8;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .cart-item-info .shop-name {
+            color: #888;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .quantity-controls button {
+            width: 29px;
+            height: 29px;
+            border: none;
+            border-radius: 8px;
+            background: #F0EAFE;
+            color: #7651E8;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .quantity-controls span {
+            font-weight: 700;
+        }
+
+        .cart-item-actions {
+            text-align: right;
+        }
+
+        .item-total {
+            font-weight: 700;
+            color: #211A31;
+            margin-bottom: 12px;
+        }
+
+        .remove-btn {
+            border: none;
+            background: #FFF0F0;
+            color: #D9534F;
+            padding: 9px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            background: #F8F5FF;
+            border: 1px solid #E8DFFF;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .cart-summary h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #211A31;
+            margin-bottom: 20px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 15px 0;
+            color: #65527F;
+        }
+
+        .summary-total {
+            border-top: 1px solid #DED2F5;
+            padding-top: 18px;
+            margin-top: 18px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #7651E8;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            margin-top: 22px;
+            border-radius: 12px;
+            background: #7651E8;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: #211A31;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7651E8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .empty-cart {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            background: #F8F5FF;
+            border-radius: 18px;
+        }
+
+        .empty-cart .empty-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart h2 {
+            color: #211A31;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 750px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .cart-item {
+                grid-template-columns: 65px 1fr;
+                padding: 13px;
+                gap: 12px;
+            }
+
+            .cart-item-image {
+                width: 65px;
+                height: 65px;
+            }
+
+            .cart-item-actions {
+                grid-column: 2;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">
+            My<span>Stand</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutiques.html">Boutiques</a>
+            <a href="produits.html">Produits</a>
+            <a href="vendeur.html">Devenir vendeur</a>
+            <a href="panier.html">Mon panier</a>
+        </nav>
+    </div>
+</header>
+
+<section class="cart-hero">
+    <h1>Mon panier 🛍️</h1>
+    <p>Retrouvez tous vos produits préférés.</p>
+</section>
+
+<main class="cart-section">
+
+    <div class="empty-cart" id="emptyCart">
+        <div class="empty-icon">🛒</div>
+        <h2>Votre panier est vide</h2>
+        <p>Découvrez nos produits et ajoutez vos articles préférés.</p>
+
+        <a href="produits.html" class="checkout-btn">
+            Découvrir les produits
+        </a>
+    </div>
+
+    <div class="cart-layout" id="cartLayout">
+
+        <div>
+            <div class="cart-items" id="cartItems"></div>
+
+            <a href="produits.html" class="continue-shopping">
+                ← Continuer mes achats
+            </a>
+        </div>
+
+        <aside class="cart-summary">
+            <h2>Résumé de commande</h2>
+
+            <div class="summary-line">
+                <span>Nombre d'articles</span>
+                <span id="itemCount">0</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Sous-total</span>
+                <span id="subtotal">0.000 DT</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Livraison</span>
+                <span>À confirmer</span>
+            </div>
+
+            <div class="summary-line summary-total">
+                <span>Total</span>
+                <span id="total">0.000 DT</span>
+            </div>
+
+            <button class="checkout-btn" onclick="passerCommande()">
+                Passer la commande
+            </button>
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 MyStand - Your Business, Your Virtual Stand.</p>
+    </div>
+</footer>
+<script src="js/main.js"></script>
+    <script src="js/panier.js"></script>
+</body>
+</html>
